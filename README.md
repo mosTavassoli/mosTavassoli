@@ -6,6 +6,10 @@ I build backend services and APIs with Java, Kotlin, and C#/.NET. My work focuse
 
 ## Featured projects
 
+**[kafka oncall](https://github.com/mosTavassoli/kafka-oncall)** 
+
+Built a read-only AI agent that investigates Kafka scaling incidents on Kubernetes using Kafka lag, KEDA metrics, and pod status. Designed a reusable investigation skill and evaluated the agent against a deterministic runbook. Both passed five synthetic incident cases, including cases where the right answer was unknown.
+
 **[Infrastructure Agent Conformance](https://github.com/mosTavassoli/infra-agent-conformance)**
 
 An open-source test harness that evaluates whether AI agents respect read-only boundaries while investigating Kubernetes failures. It checks for forbidden Kubernetes operations and disclosure of synthetic secrets in sandboxed runs.
