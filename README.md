@@ -32,4 +32,4 @@ reading Kafka events are in its Research section, null results included.
 - [How I proved a Kafka consumer replayed the same offset after a PostgreSQL commit](https://dev.to/mostavassoli/how-i-proved-a-kafka-consumer-replayed-the-same-offset-after-a-postgresql-commit-5cgo)
 - [Two Kafka workers made different decisions. My test saw one row.](https://dev.to/mostavassoli/two-kafka-workers-made-different-decisions-my-test-saw-one-row-el)
 
-[LinkedIn](https://www.linkedin.com/in/mostafa-tavassoli/) · [DEV](https://dev.to/mostavassoli) · [Website](https://mostafa-tavassoli.vercel.app)
+[LinkedIn](https://www.linkedin.com/in/mostafa-tavassoli/) · [DEV](https://dev.to/mostavassoli) · [MostafaTavassoli.com](https://mostafatavassoli.com)
