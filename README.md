@@ -1,21 +1,35 @@
 # Mostafa Tavassoli
 
-**Backend Software Engineer**
+**Backend engineer. I kill Kafka consumers on purpose, measure what they lose, and take the bugs upstream.**
 
-I build backend services and APIs with Java, Kotlin, and C#/.NET. In my open-source work, I turn failure scenarios into tests other engineers can run.
+I build backend services and APIs with Java, Kotlin, and C#/.NET. In open source, I turn failure scenarios into tests
+other engineers can run on their own machine, with a real broker and a control case.
 
-## Featured projects
+## Upstream
 
-### [Streamjack](https://github.com/mosTavassoli/streamjack)
+| | What broke | Status |
+|---|---|---|
+| SmallRye Reactive Messaging [#3636](https://github.com/smallrye/smallrye-reactive-messaging/issues/3636) | Share-group lock renewal failed for slow handlers; a later record never reached the handler | Confirmed by a maintainer |
+| SmallRye Reactive Messaging [#3655](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655) | Delayed retry committed past an unfinished record, which was lost on a crash | Fix proposed in [#3656](https://github.com/smallrye/smallrye-reactive-messaging/pull/3656); I verified it before/after on a real broker |
+| Spring for Apache Kafka [#5012](https://github.com/spring-projects/spring-kafka/issues/5012) | The default sync share-commit path dropped acknowledgement failures silently | Fix proposed in [#5017](https://github.com/spring-projects/spring-kafka/pull/5017); I verified it before/after |
+| Quarkus LangChain4j workshop [#479](https://github.com/quarkusio/quarkus-workshop-langchain4j/pull/479) | Model endpoint and name configurable for OpenAI-compatible providers | Merged |
 
-I built a test harness to check whether Kafka-driven AI agents stay safe and still do their job. In one test, I killed the consumer after PostgreSQL committed but before it acknowledged the message. Kafka replayed the same offset to a fresh JVM. Two audited attempts, one callback row.
+Each report comes with a standalone reproducer whose tests flip when the bug is fixed.
+[How I make and verify them](https://github.com/mosTavassoli/streamjack/blob/main/docs/upstream.md).
 
-[See the crash trace](https://github.com/mosTavassoli/streamjack/blob/v0.3.0/docs/results/follow-up-crash/d3.json) · [Try the no-key pilot](https://github.com/mosTavassoli/streamjack/blob/main/docs/pilot.md) · [SmallRye bug I reported](https://github.com/smallrye/smallrye-reactive-messaging/issues/3636)
+## Featured
 
-### [Kafka On-Call](https://github.com/mosTavassoli/kafka-oncall)
+### [streamjack](https://github.com/mosTavassoli/streamjack): kill your Kafka consumer mid-flight and see what you lost
 
-I compared a read-only agent with a deterministic runbook for investigating Kafka scaling on Kubernetes. Both passed the same five synthetic cases, including cases where the right answer was “unknown.”
+`mvn -pl loss-fuzzer verify` starts disposable Kafka, kills a SmallRye consumer four seconds after four records are
+sent, restarts it, and reports where every record ended up. The sequential control keeps all four; the concurrent
+case loses one. That loss became #3655. Earlier studies on crash recovery, share-group redelivery, and AI agents
+reading Kafka events are in its Research section, null results included.
 
-### [Infrastructure Agent Conformance](https://github.com/mosTavassoli/infra-agent-conformance)
+## Writing
 
-I built checks for whether Kubernetes agents attempt forbidden operations or disclose synthetic secrets in sandboxed runs.
+- [What happens when a 40-second LLM call outlives Kafka's 30-second lock](https://dev.to/mostavassoli/what-happens-when-a-40-second-llm-call-outlives-kafkas-30-second-lock-2ain)
+- [How I proved a Kafka consumer replayed the same offset after a PostgreSQL commit](https://dev.to/mostavassoli/how-i-proved-a-kafka-consumer-replayed-the-same-offset-after-a-postgresql-commit-5cgo)
+- [Two Kafka workers made different decisions. My test saw one row.](https://dev.to/mostavassoli/two-kafka-workers-made-different-decisions-my-test-saw-one-row-el)
+
+[LinkedIn](https://www.linkedin.com/in/mostafa-tavassoli/) · [DEV](https://dev.to/mostavassoli) · [Website](https://mostafa-tavassoli.vercel.app)
