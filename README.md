@@ -5,33 +5,34 @@
 I build backend services and APIs with Java, Kotlin, and C#/.NET. In open source, I turn failure scenarios into tests
 other engineers can run on their own machine, with a real broker and a control case.
 
+[LinkedIn](https://www.linkedin.com/in/mostafa-tavassoli/) · [DEV](https://dev.to/mostavassoli) · [MostafaTavassoli.com](https://mostafatavassoli.com)
+
+## Featured: [streamjack](https://github.com/mosTavassoli/streamjack)
+
+Checks what happens to Kafka records when consumers crash or dead-letter writes fail. One command starts disposable
+Kafka and runs a bundled SmallRye or Spring Cloud Stream experiment with a control case. A SmallRye loss it found
+became [#3655](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655). Studies on crash recovery,
+share-group redelivery, and AI agents reading Kafka events are in its Research section, null results included.
+
 ## Upstream
 
-| | What broke | Status |
-|---|---|---|
-| SmallRye Reactive Messaging [#3636](https://github.com/smallrye/smallrye-reactive-messaging/issues/3636) | Share-group lock renewal failed for slow handlers; a later record never reached the handler | Confirmed by a maintainer |
-| SmallRye Reactive Messaging [#3655](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655) | Delayed retry committed past an unfinished record, which was lost on a crash | Fix proposed in [#3656](https://github.com/smallrye/smallrye-reactive-messaging/pull/3656); I verified it before/after on a real broker |
-| Spring for Apache Kafka [#5012](https://github.com/spring-projects/spring-kafka/issues/5012) | The default sync share-commit path dropped acknowledgement failures silently | Confirmed as a bug; fix merged for 4.2.1 (not yet released). karanratra authored [PR #5017](https://github.com/spring-projects/spring-kafka/pull/5017); I [verified it before/after](https://github.com/spring-projects/spring-kafka/pull/5017#issuecomment-7435608227) on a real broker on Windows |
-| Spring for Apache Kafka [#5027](https://github.com/spring-projects/spring-kafka/issues/5027) | An async `@KafkaListener` committed a failed record's offset before redelivery or recovery; restarting in that window skipped it | Fix proposed in [#5028](https://github.com/spring-projects/spring-kafka/pull/5028); I [verified it before/after](https://github.com/spring-projects/spring-kafka/pull/5028#issuecomment-7484486759) on a real broker |
-| Micronaut Kafka [#1449](https://github.com/micronaut-projects/micronaut-kafka/issues/1449) | When sending a failed record to the dead-letter topic also failed, the offset was still committed and the record was lost | [Reproduced](https://github.com/micronaut-projects/micronaut-kafka/issues/1449#issuecomment-7610919224) 3/3 on a real broker; my fix [#1450](https://github.com/micronaut-projects/micronaut-kafka/pull/1450) was approved by a maintainer, not yet merged |
-| Quarkus LangChain4j workshop [#479](https://github.com/quarkusio/quarkus-workshop-langchain4j/pull/479) | Model endpoint and name configurable for OpenAI-compatible providers | Merged |
+| Report | Problem | Issue | Fix |
+|---|---|---|---|
+| Spring Cloud Stream [#3373](https://github.com/spring-cloud/spring-cloud-stream/issues/3373) | A polled consumer commits the record when the DLQ send fails | [![#3373](https://img.shields.io/github/issues/detail/state/spring-cloud/spring-cloud-stream/3373)](https://github.com/spring-cloud/spring-cloud-stream/issues/3373) | Mine: [![#3374](https://img.shields.io/github/pulls/detail/state/spring-cloud/spring-cloud-stream/3374)](https://github.com/spring-cloud/spring-cloud-stream/pull/3374) |
+| Spring Kafka [#5090](https://github.com/spring-projects/spring-kafka/issues/5090) | A share-group listener returning a `CompletableFuture` is acknowledged before the future completes | [![#5090](https://img.shields.io/github/issues/detail/state/spring-projects/spring-kafka/5090)](https://github.com/spring-projects/spring-kafka/issues/5090) | — |
+| Micronaut Kafka [#1449](https://github.com/micronaut-projects/micronaut-kafka/issues/1449) | The offset is committed when the DLQ publish fails (reported by others) | [![#1449](https://img.shields.io/github/issues/detail/state/micronaut-projects/micronaut-kafka/1449)](https://github.com/micronaut-projects/micronaut-kafka/issues/1449) | Mine: [![#1450](https://img.shields.io/github/pulls/detail/state/micronaut-projects/micronaut-kafka/1450)](https://github.com/micronaut-projects/micronaut-kafka/pull/1450) |
+| Spring Kafka [#5027](https://github.com/spring-projects/spring-kafka/issues/5027) | An async `@KafkaListener` commits a failed record before redelivery or recovery | [![#5027](https://img.shields.io/github/issues/detail/state/spring-projects/spring-kafka/5027)](https://github.com/spring-projects/spring-kafka/issues/5027) | Verified: [![#5028](https://img.shields.io/github/pulls/detail/state/spring-projects/spring-kafka/5028)](https://github.com/spring-projects/spring-kafka/pull/5028) |
+| SmallRye [#3655](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655) | Delayed retry commits past an unfinished record | [![#3655](https://img.shields.io/github/issues/detail/state/smallrye/smallrye-reactive-messaging/3655)](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655) | Verified: [![#3656](https://img.shields.io/github/pulls/detail/state/smallrye/smallrye-reactive-messaging/3656)](https://github.com/smallrye/smallrye-reactive-messaging/pull/3656) |
+| Spring Kafka [#5012](https://github.com/spring-projects/spring-kafka/issues/5012) | The share consumer's sync commit drops acknowledgement failures silently | [![#5012](https://img.shields.io/github/issues/detail/state/spring-projects/spring-kafka/5012)](https://github.com/spring-projects/spring-kafka/issues/5012) | Verified: [![#5017](https://img.shields.io/github/pulls/detail/state/spring-projects/spring-kafka/5017)](https://github.com/spring-projects/spring-kafka/pull/5017) |
+| SmallRye [#3636](https://github.com/smallrye/smallrye-reactive-messaging/issues/3636) | Share-group lock renewal fails, and a later record never reaches the handler | [![#3636](https://img.shields.io/github/issues/detail/state/smallrye/smallrye-reactive-messaging/3636)](https://github.com/smallrye/smallrye-reactive-messaging/issues/3636) | — |
+| Quarkus LangChain4j workshop | Model endpoint and name configurable for OpenAI-compatible providers | | Mine: [![#479](https://img.shields.io/github/pulls/detail/state/quarkusio/quarkus-workshop-langchain4j/479)](https://github.com/quarkusio/quarkus-workshop-langchain4j/pull/479) |
 
-Each report comes with a standalone reproducer whose tests flip when the bug is fixed.
-[How I make and verify them](https://github.com/mosTavassoli/streamjack/blob/main/docs/upstream.md).
-
-## Featured
-
-### [streamjack](https://github.com/mosTavassoli/streamjack): kill your Kafka consumer mid-flight and see what you lost
-
-`mvn -pl loss-fuzzer verify` starts disposable Kafka, kills a SmallRye consumer four seconds after four records are
-sent, restarts it, and reports where every record ended up. The sequential control keeps all four; the concurrent
-case loses one. That loss became #3655. Earlier studies on crash recovery, share-group redelivery, and AI agents
-reading Kafka events are in its Research section, null results included.
+"Mine" is a fix I wrote. "Verified" is someone else's fix that I ran against my reproducer on a real broker.
+Badges show GitHub issue and PR states. Closed does not always mean fixed, and merged does not mean released.
+[How I make and verify reproducers, with numbers and maintainer status](https://github.com/mosTavassoli/streamjack/blob/main/docs/upstream.md).
 
 ## Writing
 
 - [What happens when a 40-second LLM call outlives Kafka's 30-second lock](https://dev.to/mostavassoli/what-happens-when-a-40-second-llm-call-outlives-kafkas-30-second-lock-2ain)
 - [How I proved a Kafka consumer replayed the same offset after a PostgreSQL commit](https://dev.to/mostavassoli/how-i-proved-a-kafka-consumer-replayed-the-same-offset-after-a-postgresql-commit-5cgo)
 - [Two Kafka workers made different decisions. My test saw one row.](https://dev.to/mostavassoli/two-kafka-workers-made-different-decisions-my-test-saw-one-row-el)
-
-[LinkedIn](https://www.linkedin.com/in/mostafa-tavassoli/) · [DEV](https://dev.to/mostavassoli) · [MostafaTavassoli.com](https://mostafatavassoli.com)
