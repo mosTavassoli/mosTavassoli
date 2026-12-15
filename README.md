@@ -19,6 +19,7 @@ share-group redelivery, and AI agents reading Kafka events are in its Research s
 Races real Java operations against PostgreSQL and checks whether the committed data breaks your business rules.
 In one toy shop on PostgreSQL 17.9 (20 operations per trial), read-then-write broke the rules in 99/100 trials on Windows and 98/100 on a Linux GitHub runner.
 The atomic update showed no violations in 100 trials on either machine. Neither version produced errors. A passing run doesn't prove the code is safe.
+On [Maven Central](https://central.sonatype.com/artifact/io.github.mostavassoli/pgrace) as `io.github.mostavassoli:pgrace:0.1.0` (test scope, Java 21).
 
 ## Upstream
 
