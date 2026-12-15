@@ -14,11 +14,11 @@ Kafka and runs a bundled SmallRye or Spring Cloud Stream experiment with a contr
 became [#3655](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655). Studies on crash recovery,
 share-group redelivery, and AI agents reading Kafka events are in its Research section, null results included.
 
-## Also new: [pgrace](https://github.com/mosTavassoli/pgrace)
+## Also active: [pgrace](https://github.com/mosTavassoli/pgrace)
 
 Races real Java operations against PostgreSQL and checks whether the committed data breaks your business rules.
 In one toy shop on PostgreSQL 17.9 (20 operations per trial), read-then-write broke the rules in 99/100 trials on Windows and 98/100 on a Linux GitHub runner.
-The atomic update showed no violations in 100 trials on each machine, with no errors in either version; that's not proof.
+The atomic update showed no violations in 100 trials on either machine. Neither version produced errors. A passing run doesn't prove the code is safe.
 
 ## Upstream
 
