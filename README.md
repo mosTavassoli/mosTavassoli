@@ -9,10 +9,14 @@ other engineers can run on their own machine, with a real broker and a control c
 
 ## Featured: [streamjack](https://github.com/mosTavassoli/streamjack)
 
-Checks what happens to Kafka records when consumers crash or dead-letter writes fail. One command starts disposable
-Kafka and runs a bundled SmallRye or Spring Cloud Stream experiment with a control case. A SmallRye loss it found
-became [#3655](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655). You can also
-[test your own consumer](https://github.com/mosTavassoli/streamjack/blob/main/docs/test-your-consumer.md).
+Stops your Kafka consumer in the middle of its work, restarts it, and tells you which records were lost or processed
+twice. [Test your own consumer](https://github.com/mosTavassoli/streamjack/blob/main/docs/test-your-consumer.md) with
+one YAML file and one command. Since [0.6.0](https://github.com/mosTavassoli/streamjack/releases/tag/v0.6.0) it can
+start a throwaway Kafka for you.
+
+A SmallRye loss it found became [#3655](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655). In an
+[experiment on five open-source apps](https://github.com/mosTavassoli/streamjack/blob/main/studies/outside-apps/README.md)
+I didn't write, none lost a record, and Svix Bridge sometimes stored a message twice.
 [Studies](https://github.com/mosTavassoli/streamjack/blob/main/studies/README.md) cover crash recovery, share groups,
 and AI agents reading Kafka events, null results included.
 
@@ -27,6 +31,10 @@ On [Maven Central](https://central.sonatype.com/artifact/io.github.mostavassoli/
 
 | Report | Problem | Issue | Fix |
 |---|---|---|---|
+| Svix [#2926](https://github.com/svix/svix-webhooks/issues/2926) | A dropped request blocks its retries for up to 5 minutes, and a message can be stored twice | [![#2926](https://img.shields.io/github/issues/detail/state/svix/svix-webhooks/2926)](https://github.com/svix/svix-webhooks/issues/2926) | - |
+| OpenOLAT [#114](https://github.com/OpenOLAT/OpenOLAT/issues/114) | Two simultaneous bookings can exceed an appointment's maximum number of participants | [![#114](https://img.shields.io/github/issues/detail/state/OpenOLAT/OpenOLAT/114)](https://github.com/OpenOLAT/OpenOLAT/issues/114) | - |
+| Urlaubsverwaltung [#7258](https://github.com/urlaubsverwaltung/urlaubsverwaltung/issues/7258) | Simultaneous leave requests can overlap or use more days than are left (expected to be rare) | [![#7258](https://img.shields.io/github/issues/detail/state/urlaubsverwaltung/urlaubsverwaltung/7258)](https://github.com/urlaubsverwaltung/urlaubsverwaltung/issues/7258) | - |
+| Mustang [#1356](https://github.com/ZUGFeRD/mustangproject/issues/1356) | Payment details of UBL invoices are not read (reported by others) | [![#1356](https://img.shields.io/github/issues/detail/state/ZUGFeRD/mustangproject/1356)](https://github.com/ZUGFeRD/mustangproject/issues/1356) | Mine: [![#1401](https://img.shields.io/github/pulls/detail/state/ZUGFeRD/mustangproject/1401)](https://github.com/ZUGFeRD/mustangproject/pull/1401) |
 | alf.io [#1561](https://github.com/alfio-event/alf.io/issues/1561) | A promo code limit can be exceeded when two multi-ticket reservations are paid at the same time | [![#1561](https://img.shields.io/github/issues/detail/state/alfio-event/alf.io/1561)](https://github.com/alfio-event/alf.io/issues/1561) | — |
 | YAS [#1614](https://github.com/nashtech-garage/yas/issues/1614) | Concurrent service calls lose stock and coupon updates (probably not reached by its checkout today) | [![#1614](https://img.shields.io/github/issues/detail/state/nashtech-garage/yas/1614)](https://github.com/nashtech-garage/yas/issues/1614) | — |
 | Spring Cloud Stream [#3373](https://github.com/spring-cloud/spring-cloud-stream/issues/3373) | A polled consumer commits the record when the DLQ send fails | [![#3373](https://img.shields.io/github/issues/detail/state/spring-cloud/spring-cloud-stream/3373)](https://github.com/spring-cloud/spring-cloud-stream/issues/3373) | Mine: [![#3374](https://img.shields.io/github/pulls/detail/state/spring-cloud/spring-cloud-stream/3374)](https://github.com/spring-cloud/spring-cloud-stream/pull/3374) |
@@ -39,7 +47,7 @@ On [Maven Central](https://central.sonatype.com/artifact/io.github.mostavassoli/
 | Quarkus LangChain4j workshop | Model endpoint and name configurable for OpenAI-compatible providers | | Mine: [![#479](https://img.shields.io/github/pulls/detail/state/quarkusio/quarkus-workshop-langchain4j/479)](https://github.com/quarkusio/quarkus-workshop-langchain4j/pull/479) |
 
 "Mine" is a fix I wrote. "Verified" is someone else's fix that I ran against my reproducer on a real broker.
-I found the alf.io and YAS problems with pgrace by calling the service code directly, not through the full websites. No maintainer has confirmed them yet.
+I found the alf.io, YAS and OpenOLAT problems with pgrace by calling the service code directly, and the Urlaubsverwaltung one through its form handling, not through the full websites. No maintainer has confirmed these four or the Svix one yet.
 Badges show GitHub issue and PR states. Closed does not always mean fixed, and merged does not mean released.
 [How I make and verify the Kafka reproducers, with numbers and maintainer status](https://github.com/mosTavassoli/streamjack/blob/main/docs/upstream.md).
 
